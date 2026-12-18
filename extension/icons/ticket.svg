@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <title>Logo</title>
+  <rect width="64" height="64" rx="15" fill="#172440" />
+  <g transform="rotate(-13 32 32)">
+    <path
+            fill="#ffbf48"
+            d="M12 15h40q5 0 5 5v6a6 6 0 0 0 0 12v6q0 5-5 5H12q-5 0-5-5v-6a6 6 0 0 0 0-12v-6q0-5 5-5Z"
+        />
+    <path
+            fill="#172440"
+            d="m28 20 3.6 7.3 8.1 1.2-5.9 5.7 1.4 8-7.2-3.8-7.2 3.8 1.4-8-5.9-5.7 8.1-1.2Z"
+        />
+    <path
+            stroke="#172440"
+            stroke-width="3"
+            stroke-dasharray="5 4"
+            d="M45 15v34"
+        />
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "center-seat",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/planner.test.js",
+    "test:browser": "node test/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

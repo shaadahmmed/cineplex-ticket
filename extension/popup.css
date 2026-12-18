@@ -1,0 +1,117 @@
+:root {
+  --navy: #172440;
+  --gold: #ffbf48;
+  --line: #cdd4de;
+  --muted: #586579;
+  --paper: #f8f9fc;
+  color: var(--navy);
+  background: var(--paper);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; width: 400px; font: inherit; }
+h1, h2, p, dl { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; font-weight: 600; }
+button:disabled { opacity: .48; cursor: default; }
+button:focus-visible, label:has(input:focus-visible), .price:focus-within { outline: 2px solid #3274db; outline-offset: 2px; }
+button:active:not(:disabled) { transform: scale(.98); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.line, .brand, button, .price, #stepper, .date { display: flex; align-items: center; gap: 8px; }
+.line { justify-content: space-between; }
+header { background: var(--navy); color: white; padding: 8px 20px 12px; }
+.brand { font-size: 16px; font-weight: 750; letter-spacing: -.45px; }
+.brand img { margin-left: -4px; }
+#sound { color: #d4deee; font-size: 12px; min-height: 30px; gap: 6px; }
+#sound svg { width: 16px; }
+.movie { position: relative; margin-top: 6px; padding-right: 130px; }
+.eyebrow { color: var(--gold); font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: 1.7px; }
+h1 { margin-top: 3px; font-size: 22px; line-height: 1.18; letter-spacing: -.7px; text-wrap: balance; overflow-wrap: anywhere; }
+#screen { position: absolute; top: 50%; right: -7px; transform: translateY(-50%); width: 130px; height: 70px; color: #4c638b; stroke: none; }
+form, main, dialog[open] { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; }
+form { gap: 8px; padding-block: 10px; }
+fieldset, legend { padding: 0; margin: 0; border: 0; width: 100%; min-width: 0; }
+legend, label[for] { display: block; font-size: 13px; font-weight: 680; margin-bottom: 5px; }
+small, .note, dialog p { font-size: 12px; color: var(--muted); font-weight: 450; }
+legend small { float: right; margin-top: 1px; }
+.dates, #periods, .amounts { display: grid; gap: 7px; grid-template-columns: 1fr 1fr; }
+.dates > *, #periods span, #formats span, #pick, #stepper, .price, .hall span {
+  border: 1px solid var(--line); border-radius: 9px; background: white; font-size: 13px;
+}
+.dates > *, #pick, #stepper, .price { min-height: 41px; padding: 0 11px; }
+.dates > * { justify-content: center; position: relative; }
+#earliest[aria-pressed="false"] svg { display: none; }
+.date input, #periods input, #formats input, .hall input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; cursor: pointer; }
+#periods { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+#formats { display: grid; grid-template-columns: 1fr 1.3fr 1fr 1fr; align-items: center; gap: 5px; font-size: 13px; }
+#periods label, #formats label, .hall { position: relative; border-radius: 9px; }
+#periods span, #formats span { display: block; text-align: center; font-weight: 620; padding: 7px 0; font-size: 12px; }
+#periods small { display: block; font-size: 11px; margin-top: 1px; }
+#periods input:checked + span, #formats input:checked + span, .hall input:checked + span, #earliest[aria-pressed="true"], .date.chosen {
+  border-color: #da930e; box-shadow: inset 0 0 0 .5px #da930e; background: #fff3d8; font-weight: 650;
+}
+#pick { width: 100%; font-weight: 500; }
+#chosen { text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex: 1; }
+.amounts { grid-template-columns: 2fr 3fr; gap: 16px; }
+#stepper { padding: 0; justify-content: space-between; }
+#stepper button { width: 38px; height: 39px; font-size: 20px; font-weight: 450; justify-content: center; }
+output, #budget, .price b { font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 600; }
+#budget { width: 100%; border: 0; outline: none; padding: 0; appearance: textfield; }
+#budget::-webkit-inner-spin-button { appearance: none; }
+#budget::placeholder { font-size: 13px; font-weight: 400; }
+.primary { min-height: 46px; width: 100%; background: var(--gold); border-radius: 10px; font-size: 15px; font-weight: 720; justify-content: center; }
+.primary span { border-left: 1px solid #aa730b; padding-left: 11px; margin-left: 4px; font-size: 12px; font-weight: 500; }
+.error { color: #a33320; font-size: 13px; }
+dialog { border: 0; color: inherit; background: var(--paper); width: 100%; height: 100%; max-width: none; max-height: none; }
+dialog[open] { gap: 10px; }
+h2 { font-size: 19px; letter-spacing: -.5px; }
+#cancel, #cancelSeats { padding: 6px 0 6px 10px; }
+.hallTabs { display: flex; background: #e8ecf3; border-radius: 10px; padding: 3px; }
+.hallTabs button { flex: 1; min-height: 33px; justify-content: center; font-size: 13px; border-radius: 8px; }
+.hallTabs [aria-pressed="true"] { background: white; box-shadow: 0 1px 4px #17244020; }
+#branches, #priorityList { overflow-y: auto; margin: 0 -8px; padding: 0 8px; scrollbar-width: thin; flex: 1; }
+#priorityList li { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-size: 13px; }
+#priorityList li + li { border-top: 1px solid #dde2ea; }
+#priorityList strong { flex: 1; }
+#priorityList small { display: block; }
+#priorityList button { background: white; border: 1px solid var(--line); border-radius: 8px; width: 34px; height: 34px; justify-content: center; font-size: 17px; }
+#priorityList b, .hall b { background: var(--gold); border-radius: 50%; font-variant-numeric: tabular-nums; text-align: center; }
+#priorityList b { width: 24px; line-height: 24px; }
+.branch { border-top: 1px solid #dde2ea; padding: 13px 0; }
+.branch > label { display: flex; gap: 8px; align-items: center; font-weight: 650; cursor: pointer; font-size: 13px; }
+.branch > label input { width: 17px; height: 17px; margin: 0; accent-color: var(--navy); flex: none; }
+.halls { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 0 0 25px; }
+.hall span { display: flex; align-items: center; gap: 5px; padding: 7px 9px; font-size: 12px; }
+.hall b { width: 17px; line-height: 17px; font-size: 11px; }
+.hall b:empty { display: none; }
+#progress { gap: 13px; }
+#progress:has(#editVenues:not([hidden])) { gap: 9px; padding-block: 12px; }
+.placements { font-size: 13px; border: 1px solid var(--line); border-radius: 9px; background: white; padding: 0 9px 0 12px; min-height: 39px; }
+.placements span { margin-left: auto; font-weight: 500; font-size: 12px; color: var(--muted); max-width: 57%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#editPositions { border-color: #da930e; background: #fff3d8; }
+#choices { overflow: auto; scrollbar-width: thin; padding: 2px; }
+#choices label { display: flex; gap: 10px; align-items: center; min-height: 42px; cursor: pointer; font-size: 13px; border-bottom: 1px solid #dde2ea; }
+#choices label:has(input:checked) { font-weight: 650; }
+#choices input { width: 17px; height: 17px; margin: 0; accent-color: var(--navy); }
+#choices span { margin-left: auto; font-variant-numeric: tabular-nums; background: var(--gold); border-radius: 50%; width: 23px; line-height: 23px; text-align: center; }
+#choices span:empty { display: none; }
+#alternative { font-size: 13px; white-space: pre-line; }
+#progress:has(#editVenues:not([hidden])) #summary { max-height: 166px; }
+#progress:has(#alternative:not([hidden])) #summary { max-height: 106px; }
+#summary { background: white; padding: 4px 14px; border: 1px solid #dde2ea; border-radius: 12px; max-height: 260px; overflow: auto; }
+#summary div { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; font-size: 13px; }
+#summary div + div { border-top: 1px dashed var(--line); }
+dt { color: var(--muted); }
+dd { margin-left: auto; text-align: right; font-weight: 600; white-space: pre-line; }
+#manage { transition: none; }
+#manage.stop { background: var(--navy); color: white; }
+@media (hover: hover) {
+  .primary:hover { background: #ffb229; }
+  #pick:hover, #periods label:hover span, #formats label:hover span, .dates > *:hover, .hall:hover span { border-color: var(--navy); }
+  #sound:hover { color: white; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: transform 120ms ease-out, background-color 130ms ease; }
+}

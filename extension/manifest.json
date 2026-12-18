@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Center Seat for Star Cineplex",
+  "description": "Watch Star Cineplex showtimes and hold adjacent seats in your preferred rows within your ticket budget.",
+  "version": "1.4.0",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Center Seat" },
+  "permissions": ["storage", "alarms", "offscreen", "notifications"],
+  "host_permissions": ["https://starcineplex.com/*", "https://api.kichole.com/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "content_scripts": [{
+    "matches": ["https://starcineplex.com/shows/*/seats*", "https://starcineplex.com/checkout*"],
+    "js": ["booking.js"]
+  }]
+}
